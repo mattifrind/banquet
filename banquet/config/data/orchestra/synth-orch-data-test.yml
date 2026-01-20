@@ -1,0 +1,22 @@
+data_root: ${oc.env:DATA_ROOT}/MSynthSOD
+cls: MoisesTestDataModule
+batch_size: 1
+effective_batch_size: null
+num_workers: 0
+
+inference_kwargs:
+  chunk_size_seconds: 6.0
+  hop_size_seconds: 0.5
+  batch_size: 18
+  fs: 44100
+  
+train_kwargs:
+  target_length: 8192
+
+test_kwargs:
+  npy_memmap: true
+  use_own_query: false
+  allowed_stems: ['bass', 'flute', 'piccolo', 'trombone', 'violin', 'oboe', 'bassoon', 'cello', 'harp', 'clarinet', 'tuba', 'horn', 'coranglais', 'trumpet', 'timpani', 'viola', 'untunedpercussion']
+  query_file: "queries-10s"
+  mixture_stem: mixture
+n_channels: 2

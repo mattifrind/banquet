@@ -1,0 +1,34 @@
+#!/bin/bash -l
+#$ -cwd
+
+#SBATCH -p gpu
+#SBATCH -J orchestra
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=10
+#SBATCH --mem=200G
+#SBATCH --time=168:00:00
+#SBATCH -D /home/users/m/mfrind/query-bandit-synth
+#SBATCH -o /scratch/mfrind/logs/%x.%j.out
+#SBATCH -e /scratch/mfrind/logs/%x.%j.err
+#SBATCH --gres=gpu:a100:1
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=frind@campus.tu-berlin.de
+#SBATCH --signal=B:TERM@120
+
+module load python/3.9.19
+. .venv/bin/activate
+
+# -------- logging helper -----------------------------------------------------
+
+log () { printf '[%s] %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*"; }
+
+# -----------------------------------------------------------------------------
+
+log "Setting variables"
+export CONFIG_ROOT="./banquet/config"
+export DATA_ROOT="/scratch/mfrind/synth-orch-data/data"
+export LOG_ROOT="logs/"
+export CUBLAS_WORKSPACE_CONFIG=":16:8"
+log "Starting training"
+python banquet/train.py train --config_path="banquet/expt/synth-sod/ex3_pretraining/orchestra-synthpasst-selection-pretraining.yml" --output_dir="models" --precision="16-mixed" --max_time="06:23:30:00"
+log "Training finished"

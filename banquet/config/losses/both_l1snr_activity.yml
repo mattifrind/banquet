@@ -1,0 +1,4 @@
+cls: ActivityAwareL1SNR
+modality:
+  - audio
+  - spectrogram

@@ -1,0 +1,52 @@
+data_root: ${oc.env:DATA_ROOT}/MSynthSOD-strings
+cls: MoisesBalancedTrainDataModule
+batch_size: 2
+effective_batch_size: 4
+num_workers: 8
+inference_kwargs:
+  chunk_size_seconds: 6.0
+  hop_size_seconds: 0.5
+  batch_size: 12
+  fs: 44100
+  allowed_stems: ["violin", "viola", "cello", "bass"]
+train_kwargs:
+  target_length: 8192
+  chunk_size_seconds: 6.0
+  query_size_seconds: 10.0
+  top_k_instrument: 10
+  npy_memmap: true
+  mixture_stem: mixture
+  use_own_query: false
+  allowed_stems: ["violin", "viola", "cello", "bass"]
+  query_file: "queries-10s"
+  check_dbfs_in_get_audio: true
+  augment:
+    - cls: Shift
+      kwargs:
+        p: 1.0
+        min_shift: -0.5
+        max_shift: 0.5
+    - cls: Gain
+      kwargs:
+        p: 1.0
+        min_gain_in_db: -6
+        max_gain_in_db: 6
+    - cls: ShuffleChannels
+      kwargs:
+        p: 0.5
+    - cls: PolarityInversion
+      kwargs:
+        p: 0.5
+val_kwargs:
+  chunk_size_seconds: 6.0
+  hop_size_seconds: 6.0
+  query_size_seconds: 10.0
+  top_k_instrument: 10
+  npy_memmap: true
+  mixture_stem: mixture
+  use_own_query: false
+  allowed_stems: ["violin", "viola", "cello", "bass"]
+  query_file: "queries-10s"
+test_kwargs:
+  query_file: "queries-10s"
+n_channels: 2

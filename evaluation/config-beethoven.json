@@ -1,0 +1,61 @@
+{
+  "ground_truth_root": "/home/alan1/synth-orch-data/data/MSynthSOD-beethoven",
+  "results_dir": "/home/alan1/query-bandit-synth/evaluation/beethoven-results",
+  "examples_root": "/home/alan1/query-bandit-synth/evaluation/beethoven-examples",
+  "report_prefix": "beethoven_results",
+  "default_songs": ["beethoven_8_RAR_satz1_export_0dB_filtered_V2", "beethoven_8_RAR_satz4_export_0dB_filtered_V2"],
+  "models": [
+    {
+      "id": "banquet-ev-pre-fz-bal",
+      "version": "version_1",
+      "label": "Standard Banquet",
+      "description": "from original paper",
+      "config_test_path": "banquet/expt/synth-sod/test/orchestra-synthpasst-beethoven.yml",
+      "include_original": true
+    },
+    {
+      "id": "synth-orchestra:v6",
+      "version": "version_1",
+      "label": "SynthBanquet:v6",
+      "description": "Stand, SynthPaSST, 32, Strings",
+      "config_test_path": "banquet/expt/synth-sod/test/orchestra-synthpasst-beethoven.yml"
+    },
+    {
+      "id": "synth-orchestra:v10",
+      "version": "version_1",
+      "label": "SynthBanquet:v10",
+      "description": "Stand, StandardPaSST, 32, Strings",
+      "config_test_path": "banquet/expt/synth-sod/test/orchestra-standardpasst-beethoven.yml"
+    },
+    {
+      "id": "synth-orchestra:v9",
+      "version": "version_1",
+      "label": "SynthBanquet:v9",
+      "description": "Reg, SynthPaSST, 32, Strings",
+      "config_test_path": "banquet/expt/synth-sod/test/orchestra-synthpasst-beethoven.yml"
+    },
+    {
+      "id": "synth-orchestra:v11",
+      "version": "version_1",
+      "label": "SynthBanquet:v11",
+      "description": "Reg, StandardPaSST, 32, Strings",
+      "config_test_path": "banquet/expt/synth-sod/test/orchestra-standardpasst-beethoven.yml"
+    },
+    {
+      "id": "synth-orchestra:v16",
+      "version": "version_1",
+      "label": "SynthBanquet:v16",
+      "description": "Stand, SynthPaSST, 32, Strings, 80 epochs",
+      "config_test_path": "banquet/expt/synth-sod/test/orchestra-synthpasst-beethoven.yml"
+    },
+    {
+      "id": "synth-orchestra:v17",
+      "version": "version_1",
+      "label": "SynthBanquet:v17",
+      "description": "Reg, SynthPaSST, 32, Strings, 80 epochs",
+      "config_test_path": "banquet/expt/synth-sod/test/orchestra-synthpasst-beethoven.yml"
+    }
+  ],
+  "summaries": [],
+  "force_report": true
+}

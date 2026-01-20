@@ -1,0 +1,107 @@
+{
+  "report_prefix": "synthsod_results",
+  "models": [
+    {
+      "id": "baseline",
+      "version": "version_0",
+      "label": "Baseline",
+      "description": "SynthSOD baseline results",
+      "include_original": true
+    },
+    {
+        "id": "banquet-ev-pre-fz-bal",
+        "version": "version_0",
+        "label": "Standard Banquet",
+        "description": "from original paper"
+    },
+    {
+      "id": "synth-orchestra:v7",
+      "version": "version_0",
+      "label": "SynthBanquet:v7",
+      "description": "Stand, SynthPaSST, 4, Strings"
+    },
+    {
+      "id": "synth-orchestra:v4",
+      "version": "version_0",
+      "label": "SynthBanquet:v4",
+      "description": "Reg, SynthPaSST, 4, Strings"
+    },
+    {
+      "id": "synth-orchestra:v5",
+      "version": "version_0",
+      "label": "SynthBanquet:v5",
+      "description": "Stand, SynthPaSST, 16, Strings"
+    },
+    {
+      "id": "synth-orchestra:v8",
+      "version": "version_0",
+      "label": "SynthBanquet:v8",
+      "description": "Reg, SynthPaSST, 16, Strings"
+    },
+    {
+      "id": "synth-orchestra:v6",
+      "version": "version_0",
+      "label": "SynthBanquet:v6",
+      "description": "Stand, SynthPaSST, 32, Strings"
+    },
+    {
+      "id": "synth-orchestra:v10",
+      "version": "version_0",
+      "label": "SynthBanquet:v10",
+      "description": "Stand, StandardPaSST, 32, Strings",
+      "config_test_path": "banquet/expt/synth-sod/test/orchestra-test-standard-passt.yml"
+    },
+    {
+      "id": "synth-orchestra:v15",
+      "version": "version_0",
+      "label": "SynthBanquet:v15",
+      "description": "Stand, SynthPaSST, 32, Selection"
+    },
+    {
+      "id": "synth-orchestra:v13",
+      "version": "version_0",
+      "label": "SynthBanquet:v13",
+      "description": "Stand, SynthPaSST, 32, No Pretrain"
+    },
+    {
+      "id": "synth-orchestra:v9",
+      "version": "version_0",
+      "label": "SynthBanquet:v9",
+      "description": "Reg, SynthPaSST, 32, Strings"
+    },
+    {
+      "id": "synth-orchestra:v11",
+      "version": "version_0",
+      "label": "SynthBanquet:v11",
+      "description": "Reg, StandardPaSST, 32, Strings",
+      "config_test_path": "banquet/expt/synth-sod/test/orchestra-test-standard-passt.yml"
+    },
+    {
+      "id": "synth-orchestra:v14",
+      "version": "version_0",
+      "label": "SynthBanquet:v14",
+      "description": "Reg, SynthPaSST, 32, Selection"
+    },
+    {
+      "id": "synth-orchestra:v12",
+      "version": "version_0",
+      "label": "SynthBanquet:v12",
+      "description": "Reg, SynthPaSST, 32, No Pretrain"
+    },
+    {
+      "id": "synth-orchestra:v16",
+      "version": "version_0",
+      "label": "SynthBanquet:v16",
+      "description": "Stand, SynthPaSST, 32, Strings, 80 epochs"
+    },
+    {
+      "id": "synth-orchestra:v17",
+      "version": "version_0",
+      "label": "SynthBanquet:v17",
+      "description": "Reg, SynthPaSST, 32, Strings, 80 epochs"
+    }
+  ],
+  "summaries": [
+  ],
+  "force_report": true
+}

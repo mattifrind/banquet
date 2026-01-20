@@ -1,0 +1,4 @@
+cls: L1SNRLossIgnoreSilence
+modality:
+  - audio
+  - spectrogram

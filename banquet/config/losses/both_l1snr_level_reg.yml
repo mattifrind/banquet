@@ -1,0 +1,4 @@
+cls: LevelMatchingRegularizationLoss
+modality:
+  - audio
+  - spectrogram

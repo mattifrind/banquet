@@ -1,0 +1,41 @@
+data_root: ${oc.env:DATA_ROOT}/MSynthSOD-pretrain
+cls: MoisesSelectionDataModule
+batch_size: 2
+effective_batch_size: 8
+num_workers: 8
+inference_kwargs:
+  chunk_size_seconds: 6.0
+  hop_size_seconds: 0.5
+  batch_size: 12
+  fs: 44100
+  allowed_stems: ['cello', 'oboe', 'trumpet', 'violin']
+train_kwargs:
+  target_length: 8192
+  chunk_size_seconds: 6.0
+  npy_memmap: true
+  allowed_stems: ['cello', 'oboe', 'trumpet', 'violin']
+  augment:
+    - cls: Shift
+      kwargs:
+        p: 1.0
+        min_shift: -0.5
+        max_shift: 0.5
+    - cls: Gain
+      kwargs:
+        p: 1.0
+        min_gain_in_db: -6
+        max_gain_in_db: 6
+    - cls: ShuffleChannels
+      kwargs:
+        p: 0.5
+    - cls: PolarityInversion
+      kwargs:
+        p: 0.5
+val_kwargs:
+  chunk_size_seconds: 6.0
+  hop_size_seconds: 6.0
+  npy_memmap: true
+  allowed_stems: ['cello', 'oboe', 'trumpet', 'violin']
+test_kwargs:
+  allowed_stems: ['cello', 'oboe', 'trumpet', 'violin']
+n_channels: 2

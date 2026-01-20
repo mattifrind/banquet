@@ -1,0 +1,12 @@
+seed: 42
+model: ${oc.env:CONFIG_ROOT}/models/bandit-selection.yml
+data: ${oc.env:CONFIG_ROOT}/data/pre/synth-orch-data-selection.yml
+trainer: ${oc.env:CONFIG_ROOT}/trainer/pretrain.yml
+loss: ${oc.env:CONFIG_ROOT}/losses/both_l1snr_level_reg.yml
+optim: ${oc.env:CONFIG_ROOT}/optim/adam.yml
+fast_run: false
+stems:
+  - "cello"
+  - "trumpet"
+  - "violin"
+  - "oboe"
