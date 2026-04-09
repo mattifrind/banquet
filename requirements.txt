@@ -215,7 +215,7 @@ torchvision==0.23.0
 tornado==6.5.1
 tqdm==4.67.1
 traitlets==5.14.3
-transformers==4.56.0
+transformers==5.0.0rc3
 triton==3.4.0
 typer==0.16.1
 typing-inspection==0.4.1
